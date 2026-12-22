@@ -155,6 +155,7 @@
 
 - Status: In Progress
 - Notes:
+  - T-098でIssue #30・#31の文書変更を集約。通常レビュー r2 は必須指摘0件。確定コミットの通常確認と独立最終レビュー待ち。
   - T-094はterra/high実装と別terra/high検証でfocused/full test、format、diff check、standards validationに成功し、source sol/high reviewerのfix verificationにも合格した。pre-freeze commit、matching-HEAD CI、fresh独立最終レビュー待ち
   - T-096はIssue #50投影済み差分path値参照APIのcurrent main上の正規task identityであり、旧branch上のT-094記録とhistorical report filenameは変更せず対応を追跡する
   - T-095のPR51-IFR-F001 fix verificationでhidden fileとtracked symlinkのartifact欠落を確認し、source完全性を再修正中
