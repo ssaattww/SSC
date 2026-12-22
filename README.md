@@ -65,8 +65,8 @@ Install both packages when you want typed generated projection API (`AsGenerated
 
 ## Trace Logging
 
-- `CompareConfiguration.TraceLog` に callback を渡すと、compare 実行中の内部 trace を受け取れます
-- 特に container 判定では `path`, `declaredType`, `container`, `runtimeType`, `materializedCount`, `compareKey` などが出力されます
+- Set `CompareConfiguration.TraceLog` to a callback to receive internal trace messages during a comparison.
+- Container trace messages include fields such as `path`, `declaredType`, `container`, `runtimeType`, `materializedCount`, and `compareKey`.
 
 ```csharp
 List<string> traceLines = [];
@@ -79,7 +79,7 @@ CompareConfiguration configuration = new()
 CompareResult<ProductModel> result = ParallelCompareApi.Compare(models, configuration);
 ```
 
-trace 例:
+Example trace:
 
 ```text
 phase=metadata path=ProductModel.Items declaredType=System.Collections.Generic.List`1[ProductItem] container=List
@@ -400,15 +400,15 @@ int[] mismatchedItemIds = result.AsGeneratedView()!.Groups
 
 ## Code Coverage
 
-PR用の `PR .NET Tests` workflowはUnit TestsとE2E TestsのCobertura coverageを収集し、GitHub Actions Summaryへline／branch coverageを表示します。スマートフォン向けの単一HTMLはGitHub Pagesの[最新コードカバレッジ](https://ssaattww.github.io/SSC/)へ公開し、同じHTMLを専用 `gh-pages` branchの`index.html`へ保存します。PR branchは自動更新しません。
+The `PR .NET Tests` workflow collects Cobertura coverage from unit and end-to-end tests and shows line and branch coverage in the GitHub Actions job summary. After the tests pass on a same-repository PR targeting `main`, the workflow publishes the mobile-friendly [latest code coverage](https://ssaattww.github.io/SSC/) report to GitHub Pages only if the tested commit is still the PR head. The `gh-pages` branch stores the same report, with `index.html` as the entry page. The workflow leaves PR branches unchanged.
 
-通っていない関数を探す場合は、GitHub PagesのHTML reportでcoverageの低いclassを開き、method一覧を確認します。より詳細なsource行表示が必要な場合はworkflow artifactの `coverage/report/index.html` も利用できます。
+To find uncovered methods, open a class with low coverage in the GitHub Pages report and check its method list. For more detail, open `coverage/report/index.html` in the workflow artifact.
 
-- `0%`: method内のcoverable lineが一度も実行されていない
-- `0%`より大きく`100%`未満: methodは実行されたが、未実行行または未実行分岐がある
-- source表示: 未実行行とhit countを行単位で確認できる
+- `0%` line coverage: Tests did not execute any coverable line in the method.
+- Line coverage above `0%` and below `100%`: Tests executed some, but not all, coverable lines. Check branch coverage separately.
+- Source view: Shows uncovered lines and hit counts for each line.
 
-ローカル実行手順とartifact構成は `doc/design/detail/13-CodeCoverageVisualization.md` を参照してください。coverage率だけではassertの妥当性や仕様適合性は保証されません。
+See `doc/design/detail/13-CodeCoverageVisualization.md` for local steps and artifact contents. Coverage alone does not show whether assertions are correct or behavior matches the specification.
 
 ## Documentation
 

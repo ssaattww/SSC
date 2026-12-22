@@ -261,4 +261,4 @@ Root.ChildrenOther[0].Value
 - pattern より浅いpathと異なるsegmentは引き続き不一致
 - 変更点は、従来不一致だった「patternが祖先となる子孫path」を一致として扱うこと
 - repository内の既存利用例は完全な差分pathを指定しており、同じ差分への一致結果は維持される
-- 外部利用者が子孫pathを意図的に不一致として扱っていた場合は結果が変わるため、behavior変更として `Design/BreakingChanges.md` に記録する
+- 外部利用者が子孫pathを意図的に不一致として扱っていた場合は結果が変わるため、behavior変更として `doc/design/BreakingChanges.md` に記録する

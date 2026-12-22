@@ -94,7 +94,7 @@
     - `tests/SSC.E2E.Tests/XPathLikeDiffEntriesE2ETests.cs`
     - `doc/design/detail/10-DiffEntryPathFilter.md`
     - `doc/design/detail/11-DiffEntryCustomPath.md`
-    - `Design/BreakingChanges.md`
+    - `doc/design/BreakingChanges.md`（PR #49 当時のパス: `Design/BreakingChanges.md`）
     - `reports/issue-48-codex-independent-final-review-audit-20260801.md`
     - `reports/task-t-094-review-fix-implementation-20260801142313.md`
     - `reports/task-t-094-review-fix-verification-20260801143017.md`

@@ -52,7 +52,7 @@ public readonly struct ParallelChildSet
 ```
 
 - `IParallelNode` は既存の公開 interface であり、T-070 の `HasDifferences()` / `GetDirectChildren()` 追加は外部実装者に対する breaking change となる
-- 上記 breaking change は `Design/BreakingChanges.md` に記録する
+- 上記 breaking change は `doc/design/BreakingChanges.md` に記録する
 
 ```csharp
 public interface ParallelDataset : Parallel<Dataset>
