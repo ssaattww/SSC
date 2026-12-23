@@ -24,4 +24,4 @@
 
 ## Breaking Changes
 
-- 破壊的変更は必ず `Design/BreakingChanges.md` に記録すること
+- 破壊的変更は必ず `doc/design/BreakingChanges.md` に記録すること

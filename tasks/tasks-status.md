@@ -4,6 +4,19 @@
 
 ## In Progress
 
+- T-098: Issue #30 のREADME英語化と Issue #31 の破壊的変更記録の配置修正
+  - Status: 通常レビュー r2 合格。確定コミットの通常確認と独立最終レビュー待ち。公開なし。
+  - Phase: Phase 4
+  - Estimate: S
+  - Depends on: 公式 main。公開済みの親PRはなし。
+  - Exit Criteria:
+    - README の英語化と現行カバレッジ公開条件を確認する。
+    - 移動した破壊的変更記録の本文を保持し、現行の参照先を確認する。
+    - 同じ集約候補の通常・独立レビュー結果を分けて記録する。
+  - Evidence:
+    - 実装コミット: `309a2b72194c38cbd176f291a0e34417b4a84246`
+    - 通常レビュー: `reports/task-t-098-ssc-30-31-normal-review-20261222084534.md`
+
 - T-095: PR #51 を追加レビューし、必要な指摘を解消する
   - Status: PR51-IFR-F001再修正中（source artifact完全性）
   - Phase: Phase 4
@@ -94,7 +107,7 @@
     - `tests/SSC.E2E.Tests/XPathLikeDiffEntriesE2ETests.cs`
     - `doc/design/detail/10-DiffEntryPathFilter.md`
     - `doc/design/detail/11-DiffEntryCustomPath.md`
-    - `Design/BreakingChanges.md`
+    - `doc/design/BreakingChanges.md`（PR #49 当時のパス: `Design/BreakingChanges.md`）
     - `reports/issue-48-codex-independent-final-review-audit-20260801.md`
     - `reports/task-t-094-review-fix-implementation-20260801142313.md`
     - `reports/task-t-094-review-fix-verification-20260801143017.md`
