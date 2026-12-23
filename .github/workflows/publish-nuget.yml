@@ -14,13 +14,12 @@ on:
         required: false
 
 jobs:
-  publish:
+  package:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: read
-    env:
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      contents: read
+    outputs:
+      package_version: ${{ steps.version.outputs.package_version }}
 
     steps:
       - name: Checkout
@@ -155,20 +154,60 @@ jobs:
               -p:PackageVersion=${{ steps.version.outputs.package_version }}
           done <<< "${{ steps.projects.outputs.projects }}"
 
-      - name: Validate NuGet API key
-        if: ${{ env.NUGET_API_KEY == '' }}
-        run: |
-          echo "NUGET_API_KEY secret is not set."
-          exit 1
+      - name: Save packed packages for publishing
+        uses: actions/upload-artifact@v4
+        with:
+          name: packed-packages
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: nuget-publish
+    permissions:
+      id-token: write
+    steps:
+      - name: Download packed packages
+        uses: actions/download-artifact@v4
+        with:
+          name: packed-packages
+          path: artifacts
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Log in to NuGet.org
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+        with:
+          user: devo6
 
       - name: Publish to NuGet.org
-        if: ${{ env.NUGET_API_KEY != '' }}
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
+          if [[ -z "$NUGET_API_KEY" ]]; then
+            echo "NuGet Trusted Publishing did not return a temporary key."
+            exit 1
+          fi
           dotnet nuget push "./artifacts/*.nupkg" \
-            --api-key "${{ env.NUGET_API_KEY }}" \
+            --api-key "$NUGET_API_KEY" \
             --source "https://api.nuget.org/v3/index.json" \
             --skip-duplicate
 
+  github-prerelease:
+    if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+    needs: [package, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
       - name: Verify gh CLI
         if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
         run: gh --version
@@ -181,7 +220,7 @@ jobs:
         run: |
           repo="${{ github.repository }}"
           sha="${{ github.sha }}"
-          tag="${{ steps.version.outputs.package_version }}"
+          tag="${{ needs.package.outputs.package_version }}"
 
           if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
             echo "GitHub pre-release already exists: $tag"
