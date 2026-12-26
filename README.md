@@ -176,7 +176,7 @@ These APIs address the comparison tree. They do not accept a projected path crea
 
 ### Structured Diff Entries
 
-See [Save and resume a comparison](samples/resume-comparison/README.md) for a runnable example that saves a result and later adds more models.
+See [Save and resume a comparison](https://github.com/ssaattww/SSC/blob/main/samples/resume-comparison/README.md) for a runnable example that saves a result and later adds more models.
 
 `GetDiffEntries()` returns only detected differences as `ParallelDiffEntry` objects. Each entry contains its standard `Path`, optional `ParentPath`, `Kind`, associated node, and one `ParallelDiffValue` per model slot.
 
